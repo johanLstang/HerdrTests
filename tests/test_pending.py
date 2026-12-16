@@ -20,8 +20,12 @@ class CountPendingTests(unittest.TestCase):
 
     def test_rejects_non_string_elements(self):
         for value in (None, 42, False, ["Pending"]):
-            with self.subTest(value=value), self.assertRaises(TypeError):
-                count_pending(["Pending", value])
+            for statuses in ([value, "Pending"], ["Pending", value]):
+                with self.subTest(statuses=statuses):
+                    original = statuses.copy()
+                    with self.assertRaises(TypeError):
+                        count_pending(statuses)
+                    self.assertEqual(statuses, original)
 
 
 if __name__ == "__main__":
