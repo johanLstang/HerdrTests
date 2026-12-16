@@ -1,0 +1,2 @@
+PENDING_LABEL = "Pending"
+PENDING_COLOR = "blue"
